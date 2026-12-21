@@ -107,4 +107,17 @@ Continuous ping before link disruption
 <img width="2557" height="1127" alt="ping-continues-after-replacing-link" src="https://github.com/user-attachments/assets/bba9ce23-fd51-468b-b3cf-1022655cce67" />
 Continuous ping continues after stp enables alt link
 
-
+## Limitations and Next Steps
+ 
+**Current state: separated but not restricted.** Routed traffic between VLANs is still permitted, so a guest device can reach Finance and the server through DS1. This is documented as test T11.
+ 
+**Known gaps (planned for later phases):**
+- No ACLs between VLANs, and SSH not limited to the Management VLAN
+- No NAT; the ISP has a lab-only return route to the private range
+- No port security or DHCP snooping
+- No firewall or IDS
+ 
+## Skills Demonstrated
+ 
+VLAN design and 802.1Q trunking | Layer 3 switching and SVIs | Static routing and summarization | DHCP design | Rapid PVST+, PortFast, BPDU Guard | Device hardening (SSHv2, port hygiene) | Network documentation and test planning | Structured troubleshooting
+ 
