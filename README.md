@@ -76,3 +76,35 @@ Topology Diagram
 | R1 to ISP | 203.0.113.0/30 (documentation range) |
 | ISP to internet server | 198.51.100.0/24 (documentation range) |
  
+## Implementation Summary
+ 
+| Area | What was configured | Why |
+|---|---|---|
+| **Layer 2** | VLANs on all switches; 802.1Q trunks with pruned allowed-VLAN lists and native VLAN 99; consistent access-port layout on both access switches | Segmentation, plus predictable troubleshooting |
+| **Inter-VLAN routing** | `ip routing` and one SVI per VLAN on DS1 as default gateways | Hardware routing in the core; avoids a single router-on-a-stick bottleneck |
+| **Edge routing** | Routed port DS1 to R1; default route on DS1 toward R1; default route on R1 toward ISP; summary route 10.10.0.0/16 on R1 back to DS1 | Keeps the edge out of every VLAN; one summary covers all internal subnets |
+| **Management** | VLAN 50 SVIs on all switches; default gateway on access switches | Switches reachable from other subnets |
+| **DHCP** | Pools on DS1 for VLANs 10, 20, 30; exclusions for gateways and static devices; guests on a separate DNS server | Automatic addressing without collisions; guests never learn internal DNS |
+| **Wireless** | AP1 with WPA2-PSK, wired port in VLAN 30 | AP bridges clients into the VLAN of its wired port |
+| **Spanning Tree** | Rapid PVST+; DS1 priority 4096, AS1 28672, AS2 default; PortFast on host ports | Sub-second-to-seconds convergence; deterministic root and blocked port |
+| **Hardening** | Unused ports shut down and parked in VLAN 999; VLAN 1 empty; SSHv2 only, local auth, encrypted passwords, idle timeouts, login banners | Removes free network jacks and insecure management protocols |
+
+### Design decisions
+ 
+- **SVIs over router-on-a-stick** for performance and scalability.
+- **Explicit STP root and secondary priorities** so the blocked port is a design choice, not MAC-address dependent.
+- **Dedicated unused native VLAN (99)** on trunks, and a parking VLAN (999) for disabled ports.
+- **/24 per VLAN** for simplicity; VLSM is a noted alternative.
+- **DHCP on the L3 switch** (no relay required)
+ 
+### Redundancy test
+ 
+A continuous ping across access switches was run while the DS1-AS1 uplink was shut down. AS1 re-selected its root port through the cross-link, the blocked port on AS2 moved to forwarding, and traffic recovered after 5 lost pings. Restoring the link returned the original topology.
+ 
+<img width="1306" height="1141" alt="continuous-ping-running-successfully" src="https://github.com/user-attachments/assets/bad0d86a-47cc-471c-a004-6042c7f07f9e" />
+Continuous ping before link disruption
+
+<img width="2557" height="1127" alt="ping-continues-after-replacing-link" src="https://github.com/user-attachments/assets/bba9ce23-fd51-468b-b3cf-1022655cce67" />
+Continuous ping continues after stp enables alt link
+
+
