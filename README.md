@@ -75,6 +75,10 @@ Topology Diagram
 | DS1 to R1 | 10.10.255.0/30 |
 | R1 to ISP | 203.0.113.0/30 (documentation range) |
 | ISP to internet server | 198.51.100.0/24 (documentation range) |
+
+
+<img width="977" height="1132" alt="vlan-config across switches" src="https://github.com/user-attachments/assets/ae709d8e-7c55-4925-a4da-60b1028b63a1" />
+VLAN config across switches
  
 ## Implementation Summary
  
@@ -88,6 +92,19 @@ Topology Diagram
 | **Wireless** | AP1 with WPA2-PSK, wired port in VLAN 30 | AP bridges clients into the VLAN of its wired port |
 | **Spanning Tree** | Rapid PVST+; DS1 priority 4096, AS1 28672, AS2 default; PortFast on host ports | Sub-second-to-seconds convergence; deterministic root and blocked port |
 | **Hardening** | Unused ports shut down and parked in VLAN 999; VLAN 1 empty; SSHv2 only, local auth, encrypted passwords, idle timeouts, login banners | Removes free network jacks and insecure management protocols |
+
+
+<img width="1130" height="1542" alt="span-tree-across-switches" src="https://github.com/user-attachments/assets/7aaff2e6-c3ff-4d63-b8d9-88be366e1641" />
+STP configuration on switches DS1, AS1 and AS2
+<hr>
+
+<img width="1017" height="1195" alt="ip-route-on-ds1" src="https://github.com/user-attachments/assets/a24f174c-7e5a-4a4c-924f-2538b8de693d" />
+Route table on DS1
+<hr>
+
+
+<img width="1022" height="1196" alt="dhcp-pool-on-ds1" src="https://github.com/user-attachments/assets/b9b7bb7b-3036-4d6a-93c6-68aed1ece37a" />
+DHCP pool on DS1
 
 ### Design decisions
  
@@ -103,7 +120,7 @@ A continuous ping across access switches was run while the DS1-AS1 uplink was sh
  
 <img width="1306" height="1141" alt="continuous-ping-running-successfully" src="https://github.com/user-attachments/assets/bad0d86a-47cc-471c-a004-6042c7f07f9e" />
 Continuous ping before link disruption
-
+<hr>
 <img width="2557" height="1127" alt="ping-continues-after-replacing-link" src="https://github.com/user-attachments/assets/bba9ce23-fd51-468b-b3cf-1022655cce67" />
 Continuous ping continues after stp enables alt link
 
@@ -119,5 +136,10 @@ Continuous ping continues after stp enables alt link
  
 ## Skills Demonstrated
  
-VLAN design and 802.1Q trunking | Layer 3 switching and SVIs | Static routing and summarization | DHCP design | Rapid PVST+, PortFast, BPDU Guard | Device hardening (SSHv2, port hygiene) | Network documentation and test planning | Structured troubleshooting
- 
+- VLAN design and 802.1Q trunking
+- Layer 3 switching and SVIs
+- Static routing and summarization
+- DHCP design
+- Rapid PVST+, PortFast
+- Device hardening (SSHv2, port hygiene)
+- Network documentation and test planning 
