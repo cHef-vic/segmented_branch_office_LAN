@@ -12,7 +12,8 @@ The firm plans to add about ten staff and a small second office, its cyber insur
  
 > **Note:** Harlow & Pierce is a fictional case study based on a typical small-office environment. All work, configurations, and testing are real and were performed in Cisco Packet Tracer.
 
- Harlow & Pierce <img width="2800" height="1400" alt="Banner 2 Medium cover" src="https://github.com/user-attachments/assets/356fe8f2-fac4-465e-b81f-f857d5fabf31" />
+ <img width="2800" height="1400" alt="Banner 2 Medium cover" src="https://github.com/user-attachments/assets/356fe8f2-fac4-465e-b81f-f857d5fabf31" />
+Harlow & Pierce
 
 ## Problem Statement
  
@@ -45,3 +46,33 @@ An infected visitor laptop on the guest Wi-Fi scanned the entire network, floode
 - Per-VLAN DHCP with reserved static ranges
 - Redundant uplinks controlled by Rapid PVST+ with a deliberately chosen root and blocked port
 - Baseline hardening: unused ports disabled, SSHv2-only management, empty default VLAN 1
+
+## Architecture
+
+<img width="2332" height="1176" alt="topology-diagram" src="https://github.com/user-attachments/assets/494b6864-aec3-42ea-a707-0e75ad198055" />
+
+Topology Diagram
+ 
+**Devices:** 1 edge router, 1 ISP router, 1 L3 switch, 2 access switches, 1 access point, 14 endpoints (4 Finance PCs, 4 Staff PCs, 2 guest laptops, 2 printers, 1 server, 1 admin PC) plus 1 internet server.
+ 
+### VLAN and IP plan
+
+| VLAN | Colour | Segment | Subnet | Addressing |
+|---|---|---|---|---|
+| 10 | Green | Finance | 10.10.10.0/24 | DHCP |
+| 20 | Brown | Staff | 10.10.20.0/24 | DHCP |
+| 30 | Yellow | Guest | 10.10.30.0/24 | DHCP (short leases) |
+| 40 | Red | Printers / IoT | 10.10.40.0/24 | Static |
+| 50 | Blue | Management | 10.10.50.0/24 | Static |
+| 99 | - | Native (unused) | none | Trunk native VLAN |
+| 999 | - | Parking | none | Disabled ports |
+
+
+
+ 
+| Link | Subnet |
+|---|---|
+| DS1 to R1 | 10.10.255.0/30 |
+| R1 to ISP | 203.0.113.0/30 (documentation range) |
+| ISP to internet server | 198.51.100.0/24 (documentation range) |
+ 
